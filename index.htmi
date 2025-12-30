@@ -1,0 +1,90 @@
+<div class="container">
+  <h3>
+    Hi, I got you something! 💙<br>
+    Click and pull out the letter!
+  </h3>
+
+  <div class="envelope" onclick="toggleLetter()">
+    <div class="letter">
+      <p>
+        I could search the world<br>
+        and never find anyone<br>
+        as special as you.<br><br>
+
+        You're everything I've ever<br>
+        wanted and more.<br><br>
+
+        Love you to the moon<br>
+        and back ❤️
+      </p>
+    </div>
+
+    <div class="heart">💙</div>
+  </div>
+</div>
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #f6f1ea;
+  font-family: Arial, sans-serif;
+}
+
+.container {
+  text-align: center;
+}
+
+.envelope {
+  position: relative;
+  width: 300px;
+  height: 200px;
+  background: #e6c9a8;
+  border-radius: 6px;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.envelope::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-left: 150px solid transparent;
+  border-right: 150px solid transparent;
+  border-top: 100px solid #d6b38c;
+}
+
+.heart {
+  position: absolute;
+  bottom: 35px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 28px;
+}
+
+.letter {
+  position: absolute;
+  bottom: -150px;
+  left: 10px;
+  width: 280px;
+  height: 180px;
+  background: white;
+  border-radius: 4px;
+  padding: 15px;
+  box-sizing: border-box;
+  transition: 0.6s ease;
+}
+
+.envelope.open .letter {
+  bottom: 40px;
+}
+
+.letter p {
+  font-size: 14px;
+  line-height: 1.4;
+}
+function toggleLetter() {
+  document.querySelector(".envelope").classList.toggle("open");
+}
